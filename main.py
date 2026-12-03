@@ -21,12 +21,17 @@ LINE = (
 )
 
 
-def main() -> None:
-    text = LINE
-    # Gate: UTF-8 text of 1 to 199 characters, not only white space.
+def validate(text: str) -> str:
+    """Enforce the gate: UTF-8 text of 1 to 199 characters, not only
+    white space, on a single line. Returns the text unchanged."""
     assert 1 <= len(text) <= 199, f"line is {len(text)} chars, gate is 1-199"
     assert text.strip(), "line must not be only white space"
     assert "\n" not in text, "entry must be a single sentence on one line"
+    return text
+
+
+def main() -> None:
+    text = validate(LINE)
     out = Path(os.environ.get("MAKEFUN_OUTPUT", "/output/entry.txt"))
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(text.encode("utf-8"))
